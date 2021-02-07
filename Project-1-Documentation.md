@@ -21,6 +21,7 @@ vyos@vyos# set interfaces ethernet eth1 description "LAN"
 vyos@vyos# set interfaces ethernet eth1 address 10.0.5.2/24
 vyos@vyos# commit
 vyos@vyos# save
+```
 
 ### vyos2
 |Username|Password|
@@ -35,3 +36,4 @@ vyos@vyos# set interfaces ethernet eth1 description "LAN"
 vyos@vyos# set interfaces ethernet eth1 address 10.0.5.3/24
 vyos@vyos# commit
 vyos@vyos# save
+```
