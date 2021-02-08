@@ -178,8 +178,8 @@ Add text to the home page of the web server
 
 ## Multi-Factor Authentication
 ```
-[root@localhost ~]# yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-[root@localhost ~]# yum install google-authenticator
+[root@localhost ~]# yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+[root@localhost ~]# yum -y install google-authenticator
 [root@localhost ~]# google-authenticator
 ```
 1. y
