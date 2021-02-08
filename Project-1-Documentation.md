@@ -7,8 +7,8 @@ Before starting anything, power down all VMs and change their network adapters t
 * xubuntu-lan - LAN
 * xubuntu-wan - WAN
 
-## vyOS Configuration
-### vyos1
+# vyOS Configuration
+## vyos1
 |Username|Password|
 |--------|--------|
 |vyos|(Champ Password)|
@@ -62,7 +62,7 @@ vyos@vyos# commit
 vyos@vyos# save
 ```
 
-### vyos2
+## vyos2
 |Username|Password|
 |--------|--------|
 |vyos|(Champ Password)|
