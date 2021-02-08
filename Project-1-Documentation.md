@@ -35,16 +35,16 @@ vyos@vyos# set nat source rule 10 description "LAN-to-WAN"
 vyos@vyos# set nat source rule 10 outbound-interface eth0
 vyos@vyos# set nat source rule 10 source address 10.0.5.0/24
 vyos@vyos# set nat source rule 10 translation address masquerade
-vyos@vyos# set nat source rule 20 description "HTTP-to-WEB01"
-vyos@vyos# set nat source rule 20 inbound-interface eth0
-vyos@vyos# set nat source rule 20 translation address 10.0.5.100
-vyos@vyos# set nat source rule 20 destination port 80
-vyos@vyos# set nat source rule 20 protocol tcp
-vyos@vyos# set nat source rule 30 description "SSH-to-WEB01"
-vyos@vyos# set nat source rule 30 inbound-interface eth0
-vyos@vyos# set nat source rule 30 translation address 10.0.5.100
-vyos@vyos# set nat source rule 30 destination port 22
-vyos@vyos# set nat source rule 30 protocol tcp
+vyos@vyos# set nat destination rule 10 description "HTTP-to-WEB01"
+vyos@vyos# set nat destination rule 10 inbound-interface eth0
+vyos@vyos# set nat destination rule 10 translation address 10.0.5.100
+vyos@vyos# set nat destination rule 10 destination port 80
+vyos@vyos# set nat destination rule 10 protocol tcp
+vyos@vyos# set nat destination rule 20 description "SSH-to-WEB01"
+vyos@vyos# set nat destination rule 20 inbound-interface eth0
+vyos@vyos# set nat destination rule 20 translation address 10.0.5.100
+vyos@vyos# set nat destination rule 20 destination port 22
+vyos@vyos# set nat destination rule 20 protocol tcp
 ```
 #### VRRP
 ```
@@ -91,16 +91,16 @@ vyos@vyos# set nat source rule 10 description "LAN-to-WAN"
 vyos@vyos# set nat source rule 10 outbound-interface eth0
 vyos@vyos# set nat source rule 10 source address 10.0.5.0/24
 vyos@vyos# set nat source rule 10 translation address masquerade
-vyos@vyos# set nat source rule 20 description "HTTP-to-WEB01"
-vyos@vyos# set nat source rule 20 inbound-interface eth0
-vyos@vyos# set nat source rule 20 translation address 10.0.5.100
-vyos@vyos# set nat source rule 20 destination port 80
-vyos@vyos# set nat source rule 20 protocol tcp
-vyos@vyos# set nat source rule 30 description "SSH-to-WEB01"
-vyos@vyos# set nat source rule 30 inbound-interface eth0
-vyos@vyos# set nat source rule 30 translation address 10.0.5.100
-vyos@vyos# set nat source rule 30 destination port 22
-vyos@vyos# set nat source rule 30 protocol tcp
+vyos@vyos# set nat destination rule 10 description "HTTP-to-WEB01"
+vyos@vyos# set nat destination rule 10 inbound-interface eth0
+vyos@vyos# set nat destination rule 10 translation address 10.0.5.100
+vyos@vyos# set nat destination rule 10 destination port 80
+vyos@vyos# set nat destination rule 10 protocol tcp
+vyos@vyos# set nat destination rule 20 description "SSH-to-WEB01"
+vyos@vyos# set nat destination rule 20 inbound-interface eth0
+vyos@vyos# set nat destination rule 20 translation address 10.0.5.100
+vyos@vyos# set nat destination rule 20 destination port 22
+vyos@vyos# set nat destination rule 20 protocol tcp
 ```
 #### VRRP
 ```
@@ -116,4 +116,88 @@ vyos@vyos# set high-availability vrrp group langroup13 priority 254
 vyos@vyos# set high-availability vrrp group langroup13 no-preempt
 vyos@vyos# commit
 vyos@vyos# save
+```
+
+# xUbuntu Configuration
+## xubuntu-lan
+|Username |Password|
+|---------|--------|
+|champuser|(Champ Password)|
+```
+champuser@xubuntu:~$ sudo hostnamectl set-hostname xubuntu-lan
+champuser@xubuntu:~$ nmtui
+```
+* Hostname - xubuntu-lan
+* IP Address - 10.0.5.6/24
+* Gateway Address - 10.0.5.1
+* DNS Addresses - 10.0.5.1, 10.0.5.2, 10.0.5.3
+
+## xubuntu-wan
+|Username|Password|
+|--------|--------|
+|champuser|(Champ Password)|
+```
+champuser@xubuntu:~$ sudo hostnamectl set-hostname xubuntu-wan
+champuser@xubuntu:~$ nmtui
+```
+* Hostname - xubuntu-wan
+* IP Address - 10.0.17.43/24
+* Gateway Address - 10.0.17.2
+* DNS Address - 10.0.17.2
+
+# Web01 Configuration
+|Username|Password|
+|--------|--------|
+|root|(Champ Password)|
+```
+[root@localhost ~]# nmtui
+```
+* Hostname - web01
+* IP Address - 10.0.5.100/24
+* Gateway Address - 10.0.5.1
+* DNS Addresses - 10.0.5.1, 10.0.5.2, 10.0.5.3
+```
+[root@localhost ~]# systemctl restart network
+[root@localhost ~]# yum update
+[root@localhost ~]# yum -y install openssh-server openssh-clients
+[root@localhost ~]# yum install httpd
+[root@localhost ~]# systemctl start httpd
+[root@localhost ~]# systemctl enable httpd
+[root@localhost ~]# systemctl start sshd
+[root@localhost ~]# systemctl enable sshd
+[root@localhost ~]# firewall-cmd --zone=public --add-port=80/tcp --permanent
+[root@localhost ~]# firewall-cmd --zone=public --add-port=22/tcp --permanent
+[root@localhost ~]# firewall-cmd --reload
+[root@localhost ~]# vi /etc/ssh/sshd_config
+```
+Change _PermitRootLogin_ to **no**
+```
+[root@localhost ~]# vi /var/www/html/index.html
+```
+Add text to the home page of the web server
+
+## Multi-Factor Authentication
+```
+[root@localhost ~]# yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+[root@localhost ~]# yum install google-authenticator
+[root@localhost ~]# google-authenticator
+```
+1. y
+2. y
+3. y
+4. n
+5. y
+```
+[root@localhost ~]# vi /etc/pam.d/sshd
+```
+Add this line to the bottom of the file:
+```
+auth required pam_google_authenticator.so nullok
+```
+```
+[root@localhost ~]# vi /etc/ssh/sshd_config
+```
+Change _ChallengeResponseAuthentication_ to **yes**
+```
+[root@localhost ~]# systemctl restart sshd
 ```
