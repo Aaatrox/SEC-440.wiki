@@ -47,6 +47,7 @@ vyos@vyos# set nat source rule 30 destination port 22
 vyos@vyos# set nat source rule 30 protocol tcp
 ```
 #### VRRP
+```
 vyos@vyos# set high-availability vrrp group wangroup13 interface eth0
 vyos@vyos# set high-availability vrrp group wangroup13 virtual-address 10.0.17.83/24
 vyos@vyos# set high-availability vrrp group wangroup13 vrid 163
@@ -102,6 +103,7 @@ vyos@vyos# set nat source rule 30 destination port 22
 vyos@vyos# set nat source rule 30 protocol tcp
 ```
 #### VRRP
+```
 vyos@vyos# set high-availability vrrp group wangroup13 interface eth0
 vyos@vyos# set high-availability vrrp group wangroup13 virtual-address 10.0.17.83/24
 vyos@vyos# set high-availability vrrp group wangroup13 vrid 163
