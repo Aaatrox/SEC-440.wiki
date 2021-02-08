@@ -170,8 +170,10 @@ champuser@xubuntu:~$ nmtui
 [root@localhost ~]# firewall-cmd --reload
 [root@localhost ~]# vi /etc/ssh/sshd_config
 ```
-Change _PermitRootLogin_ to **no**
+Change _PermitRootLogin_ to **no**<br />
+Put a **#** before _ChallengeResponseAuthentication no_ and remove the **#** before _ChallengeResponseAuthentication yes_
 ```
+[root@localhost ~]# systemctl restart sshd
 [root@localhost ~]# vi /var/www/html/index.html
 ```
 Add text to the home page of the web server
@@ -194,10 +196,6 @@ Add this line to the bottom of the file:
 ```
 auth required pam_google_authenticator.so nullok
 ```
-```
-[root@localhost ~]# vi /etc/ssh/sshd_config
-```
-Change _ChallengeResponseAuthentication_ to **yes**
 ```
 [root@localhost ~]# systemctl restart sshd
 ```
