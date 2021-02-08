@@ -158,9 +158,9 @@ champuser@xubuntu:~$ nmtui
 * DNS Addresses - 10.0.5.1, 10.0.5.2, 10.0.5.3
 ```
 [root@localhost ~]# systemctl restart network
-[root@localhost ~]# yum update
+[root@localhost ~]# yum -y update
 [root@localhost ~]# yum -y install openssh-server openssh-clients
-[root@localhost ~]# yum install httpd
+[root@localhost ~]# yum -y install httpd
 [root@localhost ~]# systemctl start httpd
 [root@localhost ~]# systemctl enable httpd
 [root@localhost ~]# systemctl start sshd
