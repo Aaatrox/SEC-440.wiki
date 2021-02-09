@@ -177,7 +177,12 @@ Create a named sudo user
 [root@localhost ~]# vi /etc/ssh/sshd_config
 ```
 Change _PermitRootLogin_ to **no**<br />
-Put a **#** before _ChallengeResponseAuthentication no_ and remove the **#** before _ChallengeResponseAuthentication yes_
+Put a **#** before _ChallengeResponseAuthentication no_ and remove the **#** before _ChallengeResponseAuthentication yes_<br />
+Remove **#** from _ClientAliveInterval_ and _ClientAliveCountMax_, changing their values to **120** and **2**<br />
+Add the following line:
+```
+AuthenticationMethods keyboard-interactive
+```
 ```
 [root@localhost ~]# systemctl restart sshd
 [root@localhost ~]# vi /var/www/html/index.html
@@ -186,9 +191,9 @@ Add text to the home page of the web server
 
 ## Multi-Factor Authentication
 ```
-[root@localhost ~]# yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-[root@localhost ~]# yum -y install google-authenticator
-[root@localhost ~]# google-authenticator
+[josh@web01 ~]# yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+[josh@web01 ~]# yum -y install google-authenticator
+[josh@web01 ~]# google-authenticator
 ```
 1. y
 2. y
@@ -200,7 +205,7 @@ Add text to the home page of the web server
 ```
 Add this line to the bottom of the file:
 ```
-auth required pam_google_authenticator.so nullok
+auth required pam_google_authenticator.so
 ```
 ```
 [root@localhost ~]# systemctl restart sshd
