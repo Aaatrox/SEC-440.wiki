@@ -153,6 +153,8 @@ champuser@xubuntu:~$ sudo apt-get install -y curl
 |Username|Password|
 |--------|--------|
 |root|(Champ Password)|
+
+Create a named sudo user
 ```
 [root@localhost ~]# nmtui
 ```
