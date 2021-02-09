@@ -131,6 +131,10 @@ champuser@xubuntu:~$ nmtui
 * IP Address - 10.0.5.6/24
 * Gateway Address - 10.0.5.1
 * DNS Addresses - 10.0.5.1, 10.0.5.2, 10.0.5.3
+```
+champuser@xubuntu:~$ sudo apt-get install -y net-tools
+champuser@xubuntu:~$ sudo apt-get install -y curl
+```
 
 ## xubuntu-wan
 |Username|Password|
