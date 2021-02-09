@@ -176,10 +176,10 @@ Create a named sudo user
 [root@localhost ~]# firewall-cmd --reload
 [root@localhost ~]# vi /etc/ssh/sshd_config
 ```
-Change _PermitRootLogin_ to **no**<br />
-Put a **#** before _ChallengeResponseAuthentication no_ and remove the **#** before _ChallengeResponseAuthentication yes_<br />
-Remove **#** from _ClientAliveInterval_ and _ClientAliveCountMax_, changing their values to **120** and **2**<br />
-Add the following line:
+* Change _PermitRootLogin_ to **no**
+* Put a **#** before _ChallengeResponseAuthentication no_ and remove the **#** before _ChallengeResponseAuthentication yes_
+* Remove **#** from _ClientAliveInterval_ and _ClientAliveCountMax_, changing their values to **120** and **2**<br />
+* Add the following line:
 ```
 AuthenticationMethods keyboard-interactive
 ```
@@ -196,7 +196,7 @@ Add text to the home page of the web server
 [josh@web01 ~]# google-authenticator
 ```
 1. y
-2. y
+2. y (Google Authenticator portion)
 3. y
 4. n
 5. y
