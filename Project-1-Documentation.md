@@ -144,6 +144,10 @@ champuser@xubuntu:~$ nmtui
 * IP Address - 10.0.17.43/24
 * Gateway Address - 10.0.17.2
 * DNS Address - 10.0.17.2
+```
+champuser@xubuntu:~$ sudo apt-get install -y net-tools
+champuser@xubuntu:~$ sudo apt-get install -y curl
+```
 
 # Web01 Configuration
 |Username|Password|
