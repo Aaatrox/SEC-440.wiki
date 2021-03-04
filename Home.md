@@ -1,7 +1,7 @@
 ## Documentation
 * [Project 1](https://github.com/Aaatrox/SEC-440/wiki/Project-1-Documentation)
 * [Project 2](https://github.com/Aaatrox/SEC-440/wiki/Project-2-Documentation)
-## * [Configurations]((https://github.com/Aaatrox/SEC-440/wiki/Configurations)
+## * [Configurations](https://github.com/Aaatrox/SEC-440/wiki/Configurations)
 ## Reflections
 * [Project 1](https://github.com/Aaatrox/SEC-440/wiki/Project-1-Reflection)
 * [Project 2](https://github.com/Aaatrox/SEC-440/wiki/Project-2-Reflection)
