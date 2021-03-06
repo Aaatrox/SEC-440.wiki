@@ -130,17 +130,129 @@ network:
     ens160:
       dhcp4: false
       addresses:
+        - 10.0.6.12/24
+      gateway4: 10.0.6.1
+      nameservers:
+        addresses:
+          - 10.0.6.1
+```
+```
+josh@ha1:~$ sudo netplan apply
+josh@ha1:~$ sudo apt-get update
+josh@ha1:~$ sudo apt-get install haproxy keepalived -y
+josh@ha1:~$ sudo vim /etc/haproxy/haproxy.cfg
+```
+Add the following lines to the bottom of the file:
+```
+frontend front-end
+        bind 10.0.6.10:80
+        stats uri /haproxy?stats
+        default_backend back-end
+
+backend back-end
+        balance roundrobin
+        server web01 10.0.5.100:80
+        server web02 10.0.5.101:80
+```
+```
+josh@ha1:~$ sudo vim /etc/keepalived/keepalived.conf
+```
+Create **keepalived.conf** and add the following lines:
+```
+global_defs {
+   smtp_server localhost
+   smtp_connect_timeout 30
+}
+
+vrrp_instance ha-proxy1 {
+    state MASTER
+    interface ens160
+    virtual_router_id 101
+    priority 101
+    advert_int 1
+    authentication {
+        auth_type PASS
+        auth_pass (school pass)
+    }
+    virtual_ipaddress {
+         10.0.6.10
+    }
+}
+```
+```
+josh@ha1:~$ sudo service haproxy start
+josh@ha1:~$ sudo service keepalived start
+```
+
+## HA2 Configuration
+
+|Username |Password        |
+|---------|----------------|
+|champuser|(Champ Password)|
+
+Prior to booting the VM, change the network adapter to the OPT network<br />
+Boot up the VM, login, and create a named sudo user
+```
+josh@ubuntu:~$ sudo hostnamectl set-hostname ha2
+josh@ha2:~$ sudo vim 00-installer-config.yaml
+```
+```
+network:
+  version: 2
+  ethernets:
+    ens160:
+      dhcp4: false
+      addresses:
         - 10.0.6.11/24
       gateway4: 10.0.6.1
       nameservers:
         addresses:
           - 10.0.6.1
-          - 10.0.6.2
-          - 10.0.6.3
 ```
 ```
-josh@ha1:~$ sudo netplan apply
+josh@ha2:~$ sudo netplan apply
+josh@ha2:~$ sudo apt-get update
+josh@ha2:~$ sudo apt-get install haproxy keepalived -y
+josh@ha2:~$ sudo vim /etc/haproxy/haproxy.cfg
 ```
+Add the following lines to the bottom of the file:
+```
+frontend front-end
+        bind 10.0.6.10:80
+        stats uri /haproxy?stats
+        default_backend back-end
 
-## HA2 Configuration
+backend back-end
+        balance roundrobin
+        server web01 10.0.5.100:80
+        server web02 10.0.5.101:80
+```
+```
+josh@ha2:~$ sudo vim /etc/keepalived/keepalived.conf
+```
+Create **keepalived.conf** and add the following lines:
+```
+global_defs {
+   smtp_server localhost
+   smtp_connect_timeout 30
+}
 
+vrrp_instance ha-proxy2 {
+    state MASTER
+    interface ens160
+    virtual_router_id 101
+    priority 100
+    advert_int 1
+    authentication {
+        auth_type PASS
+        auth_pass (school pass)
+    }
+    virtual_ipaddress {
+         10.0.6.10
+    }
+}
+```
+```
+josh@ha2:~$ sudo service haproxy start
+josh@ha2:~$ sudo service keepalived start
+```
