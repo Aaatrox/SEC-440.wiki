@@ -131,7 +131,7 @@ network:
     ens160:
       dhcp4: false
       addresses:
-        - 10.0.6.12/24
+        - 10.0.6.11/24
       gateway4: 10.0.6.1
       nameservers:
         addresses:
@@ -204,7 +204,7 @@ network:
     ens160:
       dhcp4: false
       addresses:
-        - 10.0.6.11/24
+        - 10.0.6.12/24
       gateway4: 10.0.6.1
       nameservers:
         addresses:
