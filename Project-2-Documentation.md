@@ -52,7 +52,7 @@ vyos@vyos2# save
 |--------|----------------|
 |root    |(Champ Password)|
 
-Before starting the VM, connect the network adapter to the LAN network.<br />
+Before starting the VM, connect the network adapter to the LAN network<br />
 Boot up the VM, login, and create a named sudo user
 ```
 [josh@localhost ~]# sudo nmtui
@@ -113,7 +113,34 @@ auth required pam_google_authenticator.so
 
 ## HA1 Configuration
 
+|Username |Password        |
+|---------|----------------|
+|champuser|(Champ Password)|
 
+Prior to booting the VM, change the network adapter to the OPT network<br />
+Boot up the VM, login, and create a named sudo user
+```
+josh@ubuntu:~$ sudo hostnamectl set-hostname ha1
+josh@ha1:~$ sudo vim 00-installer-config.yaml
+```
+```
+network:
+  version: 2
+  ethernets:
+    ens160:
+      dhcp4: false
+      addresses:
+        - 10.0.6.11/24
+      gateway4: 10.0.6.1
+      nameservers:
+        addresses:
+          - 10.0.6.1
+          - 10.0.6.2
+          - 10.0.6.3
+```
+```
+josh@ha1:~$ sudo netplan apply
+```
 
 ## HA2 Configuration
 
