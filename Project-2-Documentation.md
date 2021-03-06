@@ -136,6 +136,8 @@ network:
       nameservers:
         addresses:
           - 10.0.6.1
+          - 10.0.6.2
+          - 10.0.6.3
 ```
 ```
 josh@ha1:~$ sudo netplan apply
@@ -209,6 +211,8 @@ network:
       nameservers:
         addresses:
           - 10.0.6.1
+          - 10.0.6.2
+          - 10.0.6.3
 ```
 ```
 josh@ha2:~$ sudo netplan apply
