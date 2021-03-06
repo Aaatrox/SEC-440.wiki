@@ -108,6 +108,7 @@ auth required pam_google_authenticator.so
 ```
 ```
 [root@web02 ~]# systemctl restart sshd
+```
 
 # Proxies 
 
