@@ -122,7 +122,7 @@ Prior to booting the VM, change the network adapter to the OPT network<br />
 Boot up the VM, login, and create a named sudo user
 ```
 josh@ubuntu:~$ sudo hostnamectl set-hostname ha1
-josh@ha1:~$ sudo vim 00-installer-config.yaml
+josh@ha1:~$ sudo vim /etc/netplan/00-installer-config.yaml
 ```
 ```
 network:
@@ -195,7 +195,7 @@ Prior to booting the VM, change the network adapter to the OPT network<br />
 Boot up the VM, login, and create a named sudo user
 ```
 josh@ubuntu:~$ sudo hostnamectl set-hostname ha2
-josh@ha2:~$ sudo vim 00-installer-config.yaml
+josh@ha2:~$ sudo vim /etc/netplan/00-installer-config.yaml
 ```
 ```
 network:
