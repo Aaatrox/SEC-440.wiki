@@ -9,4 +9,4 @@
 * [Project 3](https://github.com/Aaatrox/SEC-440/wiki/Project-3-Reflection)
 ## Demonstrations
 * [Project 1](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=871e6245-4eb5-404a-b509-acca007de4c5)
-* [Project 3]
+* [Project 3](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=80fe3bb7-6040-4123-94e8-ace80068ace3)
