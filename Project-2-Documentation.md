@@ -167,7 +167,7 @@ global_defs {
    smtp_connect_timeout 30
 }
 
-vrrp_instance ha-proxy1 {
+vrrp_instance ha-proxy {
     state MASTER
     interface ens160
     virtual_router_id 101
@@ -242,7 +242,7 @@ global_defs {
    smtp_connect_timeout 30
 }
 
-vrrp_instance ha-proxy2 {
+vrrp_instance ha-proxy {
     state MASTER
     interface ens160
     virtual_router_id 101
