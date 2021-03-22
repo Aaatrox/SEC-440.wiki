@@ -178,7 +178,7 @@ vrrp_instance ha-proxy {
         auth_pass (school pass)
     }
     virtual_ipaddress {
-         10.0.6.10
+         10.0.6.10/24
     }
 }
 ```
@@ -253,7 +253,7 @@ vrrp_instance ha-proxy {
         auth_pass (school pass)
     }
     virtual_ipaddress {
-         10.0.6.10
+         10.0.6.10/24
     }
 }
 ```
