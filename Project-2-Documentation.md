@@ -154,8 +154,8 @@ frontend front-end
 
 backend back-end
         balance roundrobin
-        server web01 10.0.5.100:80
-        server web02 10.0.5.101:80
+        server web01 10.0.5.100:80 check
+        server web02 10.0.5.101:80 check
 ```
 ```
 josh@ha1:~$ sudo vim /etc/keepalived/keepalived.conf
@@ -229,8 +229,8 @@ frontend front-end
 
 backend back-end
         balance roundrobin
-        server web01 10.0.5.100:80
-        server web02 10.0.5.101:80
+        server web01 10.0.5.100:80 check
+        server web02 10.0.5.101:80 check
 ```
 ```
 josh@ha2:~$ sudo vim /etc/keepalived/keepalived.conf
